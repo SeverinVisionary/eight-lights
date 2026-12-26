@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Which Graphs on Eight Vertices Have a Gray Code?: complete proof and programs"
+message: "If you use this work, please cite it as below."
+type: dataset
+version: "1.0"
+authors:
+  - given-names: Hanyu
+    family-names: Yang
+    orcid: "https://orcid.org/0009-0005-0419-4070"
+abstract: >-
+  Of the 11,117 connected graphs on eight vertices, exactly four have no Gray code whose consecutive flips are joined by an edge, and exactly nine have no cyclic one. The arguments, the programs and the text were produced by large language models (Claude, by Anthropic), directed by the author, and reviewed by such models. No person has checked the proof. It has not been peer reviewed.
+keywords:
+  - Gray codes
+  - graphs
+  - SAT solving
+license:
+  - CC-BY-4.0
+  - MIT

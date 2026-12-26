@@ -1,0 +1,116 @@
+-- the codes, and which graphs contain one
+42 words are codes, 126 of 126 damaged words refused; graphs with a code: path 11113, cycle 11108, each contains a graph with a checked word: True
+CODES OK
+-- the nine graphs of the figure
+without a code: g43270156 = A, g150732800 = B, g260145152 = C, g41304064 = D - as drawn
+without a cyclic code: g43270156 = A, g150732800 = B, g260145152 = C, g41304064 = D, g264273920 = E, g147349512 = F, g164642880 = G, g210241040 = H, g235929905 = I - as drawn
+9 of 9 changed drawings refused
+FIGURE OK
+-- the formulas and the table
+g264273920_cycle formula OK {'local': 7680, 'cut': 65, 'loop': 65, 'end': 0, 'choice': 2} choices +0 +6
+g260145152_cycle formula OK {'local': 7680, 'cut': 433, 'loop': 769, 'end': 0, 'choice': 2} choices +0 +6
+g164642880_cycle formula OK {'local': 7680, 'cut': 3729, 'loop': 6785, 'end': 0, 'choice': 2} choices +0 +4
+g150732800_cycle formula OK {'local': 7680, 'cut': 5368, 'loop': 29749, 'end': 0, 'choice': 2} choices +3 +6
+g41304064_cycle formula OK {'local': 7680, 'cut': 5768, 'loop': 8384, 'end': 0, 'choice': 2} choices +4 +5
+g210241040_cycle formula OK {'local': 7680, 'cut': 15368, 'loop': 16576, 'end': 0, 'choice': 2} choices +1 +3
+g235929905_cycle formula OK {'local': 7680, 'cut': 29640, 'loop': 37696, 'end': 0, 'choice': 2} choices +0 +1
+g43270156_path formula OK {'local': 11263, 'cut': 2144, 'loop': 1984, 'end': 8129, 'choice': 4} choices -1 -3 -5 -7
+g150732800_path formula OK {'local': 11263, 'cut': 8006, 'loop': 24914, 'end': 8129, 'choice': 6} choices -1 -2 -3 -4 -5 -7
+DF_00_path formula OK {'local': 11263, 'cut': 17809, 'loop': 14592, 'end': 8129, 'choice': 129} choices +0
+DF_01_path formula OK {'local': 11263, 'cut': 24832, 'loop': 15744, 'end': 8129, 'choice': 129} choices +0
+DF_03_path formula OK {'local': 11263, 'cut': 12841, 'loop': 12928, 'end': 8129, 'choice': 129} choices +0
+DF_05_path formula OK {'local': 11263, 'cut': 15425, 'loop': 12096, 'end': 8129, 'choice': 129} choices +0
+DF_22_path formula OK {'local': 11263, 'cut': 10096, 'loop': 10328, 'end': 8129, 'choice': 129} choices +2
+DF_24_path formula OK {'local': 11263, 'cut': 14280, 'loop': 14208, 'end': 8129, 'choice': 129} choices +2
+DF_33_path formula OK {'local': 11263, 'cut': 12287, 'loop': 11735, 'end': 8129, 'choice': 129} choices +3
+S42_00_path formula OK {'local': 11263, 'cut': 43730, 'loop': 78557, 'end': 8129, 'choice': 129} choices +0
+S42_01_path formula OK {'local': 11263, 'cut': 33534, 'loop': 66740, 'end': 8129, 'choice': 129} choices +0
+S42_07_path formula OK {'local': 11263, 'cut': 25246, 'loop': 45027, 'end': 8129, 'choice': 129} choices +0
+S42_22_path formula OK {'local': 11263, 'cut': 21322, 'loop': 37193, 'end': 8129, 'choice': 129} choices +2
+S42_23_path formula OK {'local': 11263, 'cut': 39105, 'loop': 64026, 'end': 8129, 'choice': 129} choices +2
+S42_26_path formula OK {'local': 11263, 'cut': 13596, 'loop': 28880, 'end': 8129, 'choice': 129} choices +2
+S42_66_path formula OK {'local': 11263, 'cut': 1143, 'loop': 1926, 'end': 8129, 'choice': 129} choices +6
+S42_77_path formula OK {'local': 11263, 'cut': 14507, 'loop': 23149, 'end': 8129, 'choice': 129} choices +7
+P9_cycle formula OK {'local': 13618, 'cut': 2994, 'loop': 0, 'end': 0, 'choice': 2} choices +0 +1
+split of 0-2,1-2,2-3,3-4,4-5,5-6,5-7 covers all 32 pairs: True
+split of 0-6,1-6,2-7,3-7,4-7,5-7,6-7 covers all 34 pairs: True
+path: 11117 graphs, 4 without a code, exactly the ones inside a graph of the case list
+cycle: 11117 graphs, 9 without a code, exactly the ones inside a graph of the case list
+FORMULAS OK
+-- second programs: list of graphs, codes, table
+11117 graphs, 11117 different, all connected: yes; sizes of the classes add up to 251548592, connected graphs with 8 named vertices: 251548592
+42 words, 0 of them wrong
+graph in 7 parts: 32 pairs of first and last flip, 0 missing
+graph in 8 parts: 34 pairs of first and last flip, 0 missing
+codes: 11113 graphs contain one with a checked word, 4 lie in a graph of the case list, both 0, neither 0, different from the table 0
+closed codes: 11108 graphs contain one with a checked word, 9 lie in a graph of the case list, both 0, neither 0, different from the table 0
+LISTS OK
+-- second programs: formulas
+g264273920_cycle: FORMULA OK place 7680 way 65 ring 65 end 0 start 2, tried on 2000 real codes
+g260145152_cycle: FORMULA OK place 7680 way 433 ring 769 end 0 start 2, tried on 2000 real codes
+g164642880_cycle: FORMULA OK place 7680 way 3729 ring 6785 end 0 start 2, tried on 2000 real codes
+g150732800_cycle: FORMULA OK place 7680 way 5368 ring 29749 end 0 start 2, tried on 2000 real codes
+g41304064_cycle: FORMULA OK place 7680 way 5768 ring 8384 end 0 start 2, tried on 2000 real codes
+g210241040_cycle: FORMULA OK place 7680 way 15368 ring 16576 end 0 start 2, tried on 2000 real codes
+g235929905_cycle: FORMULA OK place 7680 way 29640 ring 37696 end 0 start 2, tried on 2000 real codes
+g43270156_path: FORMULA OK place 11263 way 2144 ring 1984 end 8129 start 4, tried on 2000 real codes
+g150732800_path: FORMULA OK place 11263 way 8006 ring 24914 end 8129 start 6, tried on 2000 real codes
+DF_00_path: FORMULA OK place 11263 way 17809 ring 14592 end 8129 start 129, tried on 2000 real codes
+DF_01_path: FORMULA OK place 11263 way 24832 ring 15744 end 8129 start 129, tried on 2000 real codes
+DF_03_path: FORMULA OK place 11263 way 12841 ring 12928 end 8129 start 129, tried on 2000 real codes
+DF_05_path: FORMULA OK place 11263 way 15425 ring 12096 end 8129 start 129, tried on 2000 real codes
+DF_22_path: FORMULA OK place 11263 way 10096 ring 10328 end 8129 start 129, tried on 2000 real codes
+DF_24_path: FORMULA OK place 11263 way 14280 ring 14208 end 8129 start 129, tried on 2000 real codes
+DF_33_path: FORMULA OK place 11263 way 12287 ring 11735 end 8129 start 129, tried on 2000 real codes
+S42_00_path: FORMULA OK place 11263 way 43730 ring 78557 end 8129 start 129, tried on 2000 real codes
+S42_01_path: FORMULA OK place 11263 way 33534 ring 66740 end 8129 start 129, tried on 2000 real codes
+S42_07_path: FORMULA OK place 11263 way 25246 ring 45027 end 8129 start 129, tried on 2000 real codes
+S42_22_path: FORMULA OK place 11263 way 21322 ring 37193 end 8129 start 129, tried on 2000 real codes
+S42_23_path: FORMULA OK place 11263 way 39105 ring 64026 end 8129 start 129, tried on 2000 real codes
+S42_26_path: FORMULA OK place 11263 way 13596 ring 28880 end 8129 start 129, tried on 2000 real codes
+S42_66_path: FORMULA OK place 11263 way 1143 ring 1926 end 8129 start 129, tried on 2000 real codes
+S42_77_path: FORMULA OK place 11263 way 14507 ring 23149 end 8129 start 129, tried on 2000 real codes
+P9_cycle: FORMULA OK place 13618 way 2994 ring 0 end 0 start 2, tried on 0 real codes
+planted errors refused: 100 of 100
+-- the ring
+word 1: closed code True, damaged word refused True, trip through 2048 places True, flips per position [24, 18, 24, 34, 40, 42, 40, 34]
+word 2: closed code True, damaged word refused True, trip through 2048 places True, flips per position [24, 18, 24, 34, 40, 42, 40, 34]
+word 3: closed code True, damaged word refused True, trip through 2048 places True, flips per position [24, 18, 24, 34, 40, 42, 40, 34]
+word 4: closed code True, damaged word refused True, trip through 2048 places True, flips per position [42, 40, 34, 24, 18, 24, 34, 40]
+word 5: closed code True, damaged word refused True, trip through 2048 places True, flips per position [58, 48, 30, 16, 10, 16, 30, 48]
+5 different words up to symmetry
+g147349512: closed but for the pair (last flip, first flip): True
+g210241040: closed but for the pair (last flip, first flip): True
+g235929905: closed but for the pair (last flip, first flip): True
+RING OK
+4 closed words (first flip 0): weak 32 of these strong 32 1234123212341232
+5 closed words (first flip 0): weak 16 of these strong 16 12343234543234321234323454323432
+6 closed words (first flip 0): weak 4 of these strong 0 1234323456543454323454345616545654345654561216545612321654565434
+-- the proofs
+g264273920_cycle proof of 38250 bytes accepted by cake_lpr
+g260145152_cycle proof of 45434 bytes accepted by cake_lpr
+g164642880_cycle proof of 100381 bytes accepted by cake_lpr
+g150732800_cycle proof of 773736 bytes accepted by cake_lpr
+g41304064_cycle proof of 60774089 bytes accepted by cake_lpr
+g210241040_cycle proof of 2583512 bytes accepted by cake_lpr
+g235929905_cycle proof of 37407440 bytes accepted by cake_lpr
+g43270156_path proof of 11037085 bytes accepted by cake_lpr
+g150732800_path proof of 13238616 bytes accepted by cake_lpr
+DF_00_path proof of 43385456 bytes accepted by cake_lpr
+DF_01_path proof of 44037040 bytes accepted by cake_lpr
+DF_03_path proof of 111251536 bytes accepted by cake_lpr
+DF_05_path proof of 84610852 bytes accepted by cake_lpr
+DF_22_path proof of 178485710 bytes accepted by cake_lpr
+DF_24_path proof of 104911446 bytes accepted by cake_lpr
+DF_33_path proof of 202708666 bytes accepted by cake_lpr
+S42_00_path proof of 30749485 bytes accepted by cake_lpr
+S42_01_path proof of 56346147 bytes accepted by cake_lpr
+S42_07_path proof of 939763 bytes accepted by cake_lpr
+S42_22_path proof of 1051754 bytes accepted by cake_lpr
+S42_23_path proof of 1280250 bytes accepted by cake_lpr
+S42_26_path proof of 771004 bytes accepted by cake_lpr
+S42_66_path proof of 145457 bytes accepted by cake_lpr
+S42_77_path proof of 576476 bytes accepted by cake_lpr
+P9_cycle proof of 61632009 bytes accepted by cake_lpr
+PROOFS OK
+ALL OK

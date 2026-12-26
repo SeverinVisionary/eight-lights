@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{Which Graphs on Eight Vertices\\Have a Gray Code?\\The Complete Proof}
+\author{Hanyu Yang}
+\date{}
+\begin{document}
+\maketitle
+
+This is the complete proof for the paper ``Which Graphs on Eight Vertices Have a Gray Code?''. The paper has the history, the credits and an outline. This document can be read without it.
+
+The rule makes sense for any graph~$G$ whose vertices are the switches $1,\dots,n$. A \emph{setting} is a word of $n$ zeros and ones. A \emph{code for $G$} is a list of all $N=2^n$ settings, each once, in which each setting after the first arises from the one before by flipping one switch, such that any two switches flipped one directly after the other are joined by an edge of~$G$. If $d_1,\dots,d_{N-1}$ are the switches in the order in which they are flipped, this means that $d_id_{i+1}$ is an edge for $1\le i\le N-2$. A code is \emph{cyclic} if one more flip $d_N$ leads from the last setting back to the first, and $d_{N-1}d_N$ and $d_Nd_1$ are edges too. So a cyclic code can be repeated forever, and the rule is never broken.
+
+All graphs here are simple. Let $C_n$ be the cycle with $n$ vertices, a ring of switches, and $P_n$ the path with $n$ vertices, a row of switches.
+
+\begin{proposition}[Cooke 2002]\label{thm:ring}
+The cycle $C_8$ has a cyclic code.
+\end{proposition}
+
+Cooke's code is printed in~\cite{Coo}. Here is another one. The switches are numbered $1,\dots,8$ around the cycle; read the 256 flips row by row.
+\begin{center}\ttfamily\small
+\begin{tabular}{@{}cccccccc@{}}
+18781876&54567654&32345676&56781218&78123432&18781876&54567656&78765434\\
+54321232&18123212&34543234&56765678&12187812&34321878&18765456&76567876\\
+54345676&54345432&34543456&76543456&78765676&54567818&76567818&78121878\\
+18765456&78765434&54323454&34567654&34567876&56765456&78187656&78187812
+\end{tabular}
+\end{center}
+To check it one needs no trust in our programs. Follow the flips and see that the 256 settings are different, that the end is the beginning, and that neighbours in the list, the last and the first included, are neighbours on the cycle.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.62,every node/.style={font=\small}]
+\tikzset{v/.style={circle,fill=black,inner sep=1.45pt}}
+\newcommand{\E}[2]{\draw (#1)--(#2);}
+% A
+\begin{scope}[shift={(0,0)}]
+\foreach \i in {0,...,7}\coordinate (a\i) at (0.75*\i,0);
+\draw (a0)--(a7);\foreach \i in {0,...,7}\node[v] at (a\i) {};
+\node at (2.6,-1.5) {$A=P_8$};
+\end{scope}
+% B
+\begin{scope}[shift={(8.6,0)}]
+\coordinate (x) at (0,0);\coordinate (y) at (1.2,0);\draw (x)--(y);
+\foreach \t in {135,180,225}{\draw (x)--++(\t:0.95) node[v]{};}
+\foreach \t in {45,0,-45}{\draw (y)--++(\t:0.95) node[v]{};}
+\node[v] at (x) {};\node[v] at (y) {};\node at (0.6,-1.5) {$B$};
+\end{scope}
+% C
+\begin{scope}[shift={(13.6,0)}]
+\coordinate (x) at (0,0);\coordinate (y) at (1.2,0);\draw (x)--(y);
+\foreach \t in {150,210}{\draw (x)--++(\t:0.95) node[v]{};}
+\foreach \t in {60,20,-20,-60}{\draw (y)--++(\t:0.95) node[v]{};}
+\node[v] at (x) {};\node[v] at (y) {};\node at (0.6,-1.5) {$C$};
+\end{scope}
+% D
+\begin{scope}[shift={(18.4,0)}]
+\foreach \i in {0,...,3}\coordinate (d\i) at (0.85*\i,0);\draw (d0)--(d3);
+\foreach \t in {145,215}{\draw (d0)--++(\t:0.95) node[v]{};}
+\foreach \t in {35,-35}{\draw (d3)--++(\t:0.95) node[v]{};}
+\foreach \i in {0,...,3}\node[v] at (d\i) {};
+\node at (1.27,-1.5) {$D$};
+\end{scope}
+% E
+\begin{scope}[shift={(0.9,-4)}]
+\coordinate (x) at (0,0);\coordinate (y) at (1.2,0);\draw (x)--(y);
+\draw (x)--++(180:0.95) node[v]{};
+\foreach \t in {72,36,0,-36,-72}{\draw (y)--++(\t:0.95) node[v]{};}
+\node[v] at (x) {};\node[v] at (y) {};\node at (0.6,-1.7) {$E$};
+\end{scope}
+% F
+\begin{scope}[shift={(4.6,-4)}]
+\foreach \i in {0,...,5}\coordinate (f\i) at (0.7*\i,0);\draw (f0)--(f5);
+\foreach \t in {35,-35}{\draw (f5)--++(\t:0.95) node[v]{};}
+\foreach \i in {0,...,5}\node[v] at (f\i) {};
+\node at (2.1,-1.7) {$F$};
+\end{scope}
+% G
+\begin{scope}[shift={(10.8,-4)}]
+\foreach \i in {0,...,4}\coordinate (g\i) at (0.7*\i,0);\draw (g0)--(g4);
+\foreach \t in {50,0,-50}{\draw (g4)--++(\t:0.95) node[v]{};}
+\foreach \i in {0,...,4}\node[v] at (g\i) {};
+\node at (1.7,-1.7) {$G$};
+\end{scope}
+% H
+\begin{scope}[shift={(16.2,-4)}]
+\foreach \i in {0,...,6}\coordinate (h\i) at (0.7*\i,0);\draw (h0)--(h6);
+\draw (h2)--++(90:0.9) node[v]{};
+\foreach \i in {0,...,6}\node[v] at (h\i) {};
+\node at (2.1,-1.7) {$H$};
+\end{scope}
+% I
+\begin{scope}[shift={(8.4,-7.4)}]
+\foreach \i in {0,...,5}\coordinate (i\i) at (0.7*\i,0);\draw (i0)--(i5);
+\coordinate (p) at (4.35,0.5);\coordinate (q) at (4.35,-0.5);\draw (i5)--(p)--(q)--cycle;
+\foreach \i in {0,...,5}\node[v] at (i\i) {};\node[v] at (p) {};\node[v] at (q) {};
+\node at (2.1,-1.1) {$I$};
+\end{scope}
+\end{tikzpicture}
+\caption{The nine connected graphs on eight vertices without a cyclic code. Those in the first row have no code at all.}\label{fig:nine}
+\end{figure}
+
+\begin{theorem}\label{thm:eight}
+Let $G$ be a connected graph on eight vertices.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item $G$ has a code if and only if it is not one of the four graphs $A,B,C,D$ in Figure~\ref{fig:nine}.
+\item $G$ has a cyclic code if and only if it is not one of the nine graphs $A,\dots,I$ in Figure~\ref{fig:nine}.
+\end{enumerate}
+\end{theorem}
+
+In words, $A$ is the path $P_8$; $B$, $C$ and $E$ consist of two joined vertices with $3+3$, $4+2$ and $5+1$ further vertices attached; $D$ is a path of four vertices with two more at each end; $F$ and $G$ are paths of six and five vertices with two and three more at one end; $H$ has three legs with 4, 2 and 1 edges; and $I$ is a triangle with a tail of five edges.
+
+All of these except $I$ are trees. There are 23 trees on eight vertices, so 19 of them have a code and 15 have a cyclic code.
+
+
+
+\section{Graphs with a code}
+
+\begin{lemma}\label{l:mono}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item A code for $G$ is also a code for every graph on the same vertices that contains~$G$. The same holds for cyclic codes.
+\item A cyclic code without its last flip is a code.
+\item If all settings of a code are changed at the same places, the result is a code with the same flips, and a cyclic code stays cyclic.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The condition only asks that certain pairs are edges. (b) is clear from the definition. (c) If two settings differ only at switch $d$, this is still so after the change, and different settings stay different.
+\end{proof}
+
+By part (c) a code may start at the setting $00\cdots0$. So a code is described by its flips alone.
+
+For the yes answers in Theorem~\ref{thm:eight} we give 42 words of flips: 20 codes for 20 graphs, and 22 cyclic codes for 22 graphs. The 20 graphs are the 19 trees with a code and $C_8$. The 22 graphs are the 15 trees with a cyclic code and seven graphs with eight edges. (By Lemma~\ref{l:mono}(b) only four of the 20 codes are needed, those for the trees $E$, $F$, $G$ and~$H$.) The words are in the file \texttt{codes.txt} of the archive. A program follows each word through all settings. Then it goes through the list of all 11,117 graphs. It finds in each of the 11,113 graphs that are not $A$, $B$, $C$ or $D$ one of the graphs with a word, and in each of the 11,108 graphs that are not $A,\dots,I$ one of the 22 graphs with a cyclic word. By Lemma~\ref{l:mono} this proves the yes answers.
+
+That the list of graphs is complete can be checked by counting. No two graphs in it are isomorphic. A graph with $s$ automorphisms can be given the vertex names $1,\dots,8$ in $8!/s$ different ways. Over the whole list these numbers add up to 251,548,592. That is the number of connected graphs with the vertices $1,\dots,8$, which is easy to compute by a recursion. All graphs in the list are connected, so no graph is missing.
+
+\section{Graphs without a code}\label{sec:eight}
+
+By Lemma~\ref{l:mono}(a) it is enough to treat the largest graphs that fail. For cyclic codes these are $B$, $C$, $D$, $E$, $G$, $H$ and $I$, because $I$ contains $A$ and~$F$: remove one of the edges of the triangle. For codes that need not be cyclic they are $A$, $B$, $C$ and~$D$. In each of these eleven cases we write down formulas that would have a solution if there were a code, and prove that they have none.
+
+\subsection{What may be assumed about a code}
+
+Regard the settings as the corners of the $n$-dimensional hypercube, which we call the cube. Two corners are joined by an edge of the cube if they differ in one switch, and we call this switch the \emph{direction} of the edge. A code is a Hamiltonian path of the cube, one through all $N=2^n$ corners, and a cyclic code is a Hamiltonian cycle. The condition is that two consecutive edges have directions that are joined in~$G$.
+
+\begin{lemma}\label{l:bridge}
+Let $ab$ be a bridge of a connected graph $G$, an edge whose removal cuts $G$ in two pieces. If $G$ has a cyclic code, then it has one in which the two edges at the corner $00\cdots0$ have the directions $a$ and~$b$.
+\end{lemma}
+\begin{proof}
+All settings occur, so every switch is flipped at some time. The flips $d_1,d_2,\dots,d_N$ are thus a walk in $G$ that visits every vertex. It must cross from one piece to the other. The only way to do so is to go from $a$ to $b$ or from $b$ to~$a$. So somewhere in the code $a$ and $b$ are flipped one directly after the other, where the first flip counts as the one after the last. A cyclic code can be started at any of its settings. By Lemma~\ref{l:mono}(c) we may move the setting between these two flips to $00\cdots0$.
+\end{proof}
+
+All seven graphs that we have to treat for cyclic codes have a bridge.
+
+\begin{lemma}\label{l:start}
+Suppose that $G$ has a code.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item There is a code that starts at $00\cdots0$, and its last setting has an odd number of ones.
+\item If an automorphism of $G$ takes $d$ to $d'$ and there is a code with first flip $d$ and last flip $e$, then there is one whose first flip is $d'$ and whose last flip is the image of~$e$. There is also one with first flip $e$ and last flip~$d$.
+\item If $G$ is bipartite, then the first and the last flip are on the same side.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The code has $2^n-1$ flips, an odd number, and each changes the number of ones by one. (b) Rename the switches by the automorphism. For the last statement read the code backwards and use Lemma~\ref{l:mono}(c). (c) The flips alternate between the two sides, and their number is odd.
+\end{proof}
+
+For $A$ and $B$ we use this to restrict the first flip to one switch from each orbit of the automorphism group. For $C$ and $D$ we fix the first and the last flip. By part (c) there are $3^2+5^2=34$ ordered pairs for $C$ and $4^2+4^2=32$ for~$D$. Part (b) puts them into 8 and 7 classes, and one pair from each class is enough. Together with the seven formulas for cyclic codes this gives $2+8+7+7=24$ formulas.
+
+\subsection{The formulas}
+
+A formula has a variable for each edge of the cube, which says whether the code uses this edge. There are $n2^{n-1}$ of them, that is, 1024 for $n=8$ and 2304 for $n=9$. For codes that need not be cyclic there are $2^{n-1}$ more variables, one for each corner $x$ with an odd number of ones, which say that $x$ is the last setting. The formula is a list of \emph{clauses}. A clause is a set of statements of the form ``this variable is true'' or ``this variable is false'', and it demands that at least one of them holds. Every clause in our formulas is of one of the following kinds.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Local.} All its variables belong to one corner $x$. The clause is true in every way in which a code can pass through~$x$: on two edges at $x$ whose directions are joined in $G$; or on one edge, if $x$ is the last setting. If the code need not be cyclic, there is exactly one edge at $00\cdots0$, the first setting.
+\item \emph{Cut.} It says that at least one of certain edges is used, where the cube without these edges falls into several pieces.
+\item \emph{Subtour.} It says that not all of certain edges are used, where these are fewer than $N$ edges and contain a cycle of the cube.
+\item \emph{End.} It says that some corner with an odd number of ones is the last setting, or that two given ones are not both the last.
+\item \emph{Start.} It states what may be assumed by Lemma~\ref{l:bridge} or~\ref{l:start}: the two edges at $00\cdots0$ that are used; or that the first flip is not a certain switch; or which switches are flipped first and last. All start clauses of one formula come from one such assumption: for a cyclic code, one edge $ab$ as in Lemma~\ref{l:bridge}; for $A$ and $B$, that the first flip is one of a set of switches that contains at least one from each orbit; for $C$ and $D$, one pair of first and last flip.
+\end{enumerate}
+
+\begin{proposition}\label{p:sound}
+If all clauses of a formula are of these kinds, and $G$ has a code \textup(a cyclic code\textup) with the first and last flips \textup(the edges at $00\cdots0$\textup) that the start clauses describe, then the formula has a solution.
+\end{proposition}
+\begin{proof}
+If the code is cyclic, start its list at $00\cdots0$; this does not change the edges that it uses. If it need not be cyclic, we may assume that it starts at $00\cdots0$, by Lemma~\ref{l:mono}(c), which keeps all flips. Give the variables the values that describe it. The clauses of kinds (1) and (5) are true, because (5) only states what we have assumed about the code. A code is a path through all corners, so it uses an edge of every set whose removal cuts the cube in pieces. That is (2). A path contains no cycle, and a cyclic code contains none except itself, which has $N$ edges. That is (3). There is exactly one last setting, and by Lemma~\ref{l:start}(a) it has an odd number of ones. That is (4).
+\end{proof}
+
+The clauses of kinds (2) and (3) are far too many to write them all down. The formulas contain a selection, found by a search program. For the proof it does not matter how they were found. It only matters that every clause that is there is of one of the five kinds.
+
+\begin{proof}[Proof of Theorem~\ref{thm:eight}]
+The yes answers are proved in the last section. For the no answers there are 24 formulas. A program reads them and checks that every clause is of one of the five kinds, with the start clauses as described. It also checks that the pairs of first and last flips for $C$ and $D$ cover all classes. None of the 24 formulas has a solution. For each of them we have a proof of this, and a checker that has itself been formally verified accepts it. By Proposition~\ref{p:sound} and Lemmas~\ref{l:bridge} and~\ref{l:start} the graphs $B,C,D,E,G,H,I$ have no cyclic code and $A,B,C,D$ have no code. By Lemma~\ref{l:mono} the graphs $A$ and $F$ have no cyclic code either.
+\end{proof}
+
+Table~\ref{tab:formulas} shows the sizes. The cyclic cases $B$, $C$ and $D$ follow from the rows above them, by Lemma~\ref{l:mono}(b); so 21 formulas would be enough. The cases $A$, $B$, $C$ and the cyclic cases $B$, $C$, $E$ are not new. We did them again so that the whole list rests on the same kind of proof.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+graph & kind of code & formulas & clauses & proof, MB & earlier source\\
+\midrule
+$A$ & any & 1 & 23,524 & 11.0 & computation, reported in~\cite{Mue,BGMV}\\
+$B$ & any & 1 & 52,318 & 13.2 & Wilmer and Ernst~\cite{WE}\\
+$C$ & any & 8 & 693,849 & 91.9 & Wilmer and Ernst~\cite{WE}\\
+$D$ & any & 7 & 335,848 & 769.4 & new\\
+$B$ & cyclic & 1 & 42,799 & 0.8 & Bultena and Ruskey~\cite{BR}\\
+$C$ & cyclic & 1 & 8,884 & 0.05 & Bultena and Ruskey~\cite{BR}\\
+$D$ & cyclic & 1 & 21,834 & 60.8 & new\\
+$E$ & cyclic & 1 & 7,812 & 0.04 & Bultena and Ruskey~\cite{BR}\\
+$G$ & cyclic & 1 & 18,196 & 0.1 & new\\
+$H$ & cyclic & 1 & 39,626 & 2.6 & new\\
+$I$ & cyclic & 1 & 75,018 & 37.4 & new\\
+\midrule
+$P_9$ & cyclic & 1 & 16,614 & 61.6 & stated in~\cite{Yang}\\
+\bottomrule
+\end{tabular}
+\caption{The formulas. The size is that of the proof in the form that the verified checker reads. ``Any'' means that the code need not be cyclic. The last row belongs to Section~\ref{sec:nine}.}\label{tab:formulas}
+\end{table}
+
+\section{The last flip and the first}\label{sec:last}
+
+The graphs $F$, $H$ and $I$ come very close to a cyclic code. For each of them the archive has a tour through all 256 settings and back, in which all pairs of consecutive flips are joined in the graph, except the pair of the last and the first flip. So the rule for this pair decides the answer, and a text that states the rule less strictly would have to give another list.
+
+The same happens for $C_6$. A complete search shows that it has tours that fail only at this pair, and none that is cyclic in the full sense. One of them is
+\begin{center}\ttfamily\small
+12343234\ 56543454\ 32345434\ 56165456\ 54345654\ 56121654\ 56123216\ 54565434
+\end{center}
+with the last flip 4 and the first flip~1. If such tours were allowed, the answer for $C_6$ would be yes.
+
+\section{The path with nine vertices}\label{sec:nine}
+
+For the path $P_9$ Xiuzhi Yang~\cite{Yang} found a code in 2026, against a conjecture of Slater~\cite{Sla}. It is not cyclic. A supplement in the archive of~\cite{Yang}, written in Chinese, states that $P_9$ has no cyclic code, and that $P_8$ has no code of either kind, on the basis of earlier computations. The archive has proof files for some restricted cases with $n=8$, but none for these statements. The method of Section~\ref{sec:eight} gives such a file.
+
+\begin{proposition}\label{p:nine}
+The path $P_9$ has no cyclic code.
+\end{proposition}
+\begin{proof}
+The edge between the switches 1 and 2 is a bridge. So by Lemma~\ref{l:bridge} the edges with directions 1 and 2 may be assumed at the corner $00\cdots0$. The formula has 2304 variables and 16,614 clauses, all of the kinds (1), (2) and (5). It has no solution; the verified checker accepts the proof.
+\end{proof}
+
+\section{Programs, and what has to be trusted}\label{sec:programs}
+
+Programs, codes, formulas and proofs are public:
+\begin{center}
+\url{https://github.com/SeverinVisionary/eight-lights}
+\end{center}
+One command repeats every check. It takes about a quarter of an hour.
+
+\paragraph{How the results were found.} The codes and the clauses of kinds (2) and (3) come from a search. A SAT solver, CaDiCaL~\cite{cadical}, is given the clauses of kind (1). As long as its solution consists of several cycles, or of a path with cycles beside it, clauses that exclude this are added, together with their images under symmetries, and it tries again. The process ends with a code or with a formula that has no solution. Nothing of this is needed for the proof.
+
+\paragraph{The proofs.} CaDiCaL wrote a proof for each formula. The program drat-trim~\cite{drat} shortened it and brought it to a form that is easy to check. The checker cake\_lpr~\cite{cake} then accepted it. This checker comes with a formal proof, down to the machine code, that it accepts only formulas without a solution.
+
+\paragraph{Second programs.} These checks are done twice, by programs written separately in different languages: that the words are codes; that the list of graphs agrees with the codes and the cases; that no pair of first and last flip is missing; and that every clause is of one of the five kinds. Theorem~\ref{thm:eight} also needs some checks that only one program makes: that the list of graphs is complete, that the nine graphs without a cyclic code are those drawn in Figure~\ref{fig:nine}, and that the verified checker is run on every formula. The archive has five cyclic codes for $C_8$. No two of them are the same up to rotations and reflections of the cycle, the choice of the first setting, and the direction; the second one is that of Cooke, as a comparison with~\cite{Coo} shows; this comparison is not part of the programs. Each of them gives a round trip through the 2048 places of the cube-connected cycle of dimension~8, a network described in~\cite{BR}. The other statements about $C_6$ and $C_8$ in this text, and the tours of Section~\ref{sec:last}, are checked by one program only; Theorem~\ref{thm:eight} needs none of them. For the 24 formulas of Theorem~\ref{thm:eight}, the second program for the clauses also tries the clauses of kinds (2) and (3) on 2000 real codes, moved by random symmetries of the cube, and finds all of them true.
+
+\paragraph{Tests.} A check that accepts everything would be of no use, so errors were planted on purpose. Each of the 42 words was damaged in three ways, and all 126 damaged words were refused. In every formula clauses were spoiled in several ways, and both programs refused every spoiled clause.
+
+\paragraph{What has to be trusted.} The arguments in this paper; one of the two programs for each check that is done twice; the single programs named above; and cake\_lpr. The search program, CaDiCaL and drat-trim do not have to be trusted.
+
+
+
+\section*{How this proof was made}
+
+The arguments, the programs and this text were produced by large language models (Claude, by Anthropic), directed by the author, and reviewed by such models. At the time of writing no person has checked the proof. The programs are public so that others can do so.
+
+
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{0pt}
+\bibitem{cadical} A. Biere, T. Faller, K. Fazekas, M. Fleury, N. Froleyks and F. Pollitt, \emph{CaDiCaL 2.0}, in: Computer Aided Verification (CAV 2024), Lecture Notes in Computer Science, Springer, 2024, 133--152.
+\bibitem{BGMV} S. Brenner, P. Gregor, T. M\"utze and F. Verciani, \emph{On minimum Venn diagrams}, in: 42nd International Symposium on Computational Geometry (SoCG 2026), LIPIcs 367, 21:1--21:18.
+\bibitem{BR} B. Bultena and F. Ruskey, \emph{Transition restricted Gray codes}, Electron. J. Combin. \textbf{3}(1) (1996), R11.
+\bibitem{Coo} M. Cooke, e-mail to F. Ruskey, 1 December 2002, printed on the web page of~\cite{BR}, \url{https://webhome.cs.uvic.ca/~ruskey/Publications/TransGray/TransGray.html}.
+\bibitem{Mue} T. M\"utze, \emph{Combinatorial Gray codes -- an updated survey}, Electron. J. Combin., Dynamic Survey DS26, 2nd edition, 2024, Section~3.9.
+\bibitem{SHS} G. Sac Himelfarb and M. Schwartz, \emph{Improved constructions of skew-tolerant Gray codes}, IEEE Trans. Inform. Theory \textbf{71}(10) (2025), 8017--8028.
+\bibitem{Sla} P. J. Slater, \emph{A problem concerning restricted Gray codes}, Congr. Numer., Tenth Southeastern Conference, 1979, 918--919; \emph{Research problems 109 and 110}, Discrete Math. \textbf{76} (1989), 293--294. Cited after~\cite{Mue} and~\cite{SHS}.
+\bibitem{cake} Y. K. Tan, M. J. H. Heule and M. O. Myreen, \emph{cake\_lpr: Verified propagation redundancy checking in CakeML}, in: Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2021), Lecture Notes in Computer Science, Springer, 2021, 223--241.
+\bibitem{drat} N. Wetzler, M. J. H. Heule and W. A. Hunt, Jr., \emph{DRAT-trim: Efficient checking and trimming using expressive clausal proofs}, in: Theory and Applications of Satisfiability Testing (SAT 2014), Lecture Notes in Computer Science, Springer, 2014, 422--429.
+\bibitem{WE} E. L. Wilmer and M. D. Ernst, \emph{Graphs induced by Gray codes}, Discrete Math. \textbf{257} (2002), 585--598.
+\bibitem{Yang} Xiuzhi Yang, \emph{A nine-dimensional counterexample to Slater's noncyclic 1-skew Gray code conjecture and higher-dimensional constructions}, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25061198}.
+\end{thebibliography}
+\end{document}
